@@ -30,7 +30,7 @@ Business: ${clean(body.business)}
 Product or topic: ${clean(body.topic)}
 Offer or price: ${clean(body.offer)}
 Language: ${clean(body.language) || "English"}
-Rules:Rules: Use only the requested language. If it is a Hindi + English mix, write natural everyday Hinglish. Use only facts given above. Do not invent prices, offers, reviews, ingredients or quality claims such as pure, fresh, handmade, premium or best. Plain text only, no markdown.`; .`;
+Rules: Use only the requested language. If it is a Hindi + English mix, write natural everyday Hinglish. Use only facts given above. Do not invent prices, offers, reviews, ingredients or quality claims such as pure, fresh, handmade, premium or best. Plain text only, no markdown.`;
 
   const models = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
   let lastStatus = 0;

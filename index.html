@@ -82,7 +82,7 @@ async function ai(tab,box,result,payload){
   show(box,result,'Thoda intezaar kijiye (1 minute tak lag sakta hai)...');
   try{
     const res=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:tab,...payload})});
-    const data=await res.json();
+        const data=await res.json().catch(()=>({error:res.status===429?'Bahut zyada requests. 1 minute baad try karein.':'Server se sahi jawab nahi mila. Dobara try karein.'}));
     show(box,result,res.ok&&data.text?data.text:(data.error||'Kuch gadbad hui. Dobara try karein.'));
   }catch(e){show(box,result,'Jawab nahi mila. Internet check karke dobara try karein.')}
   btn.disabled=false;btn.textContent=label;

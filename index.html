@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c38">
+<title>AI Growth Studio — Social Media Toolkit</title>
+<style>
+:root{--navy:#101c38;--blue:#367cff;--electric:#65a5ff;--bg:#f4f7fc;--ink:#17233d;--muted:#68758d;--line:#e2e8f2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#101c38,#18396f);color:white;padding:22px max(18px,calc((100% - 1120px)/2));}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:#244b91;display:grid;place-items:center;font-size:23px}.brand h1{font-size:19px;letter-spacing:1.2px;margin:0}.brand p{margin:2px 0 0;color:#bfd3f7;font-size:12px}
+.hero{max-width:1120px;margin:25px auto 0;padding:0 18px 28px}.hero h2{font-size:clamp(25px,4vw,38px);line-height:1.15;margin:0 0 9px}.hero p{margin:0;color:#d4e2fa;max-width:680px}
+.wrap{max-width:1120px;margin:22px auto;padding:0 18px 50px;display:grid;grid-template-columns:245px 1fr;gap:18px}
+nav,.panel,.notice{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 20px #1d37600a}
+nav{padding:12px;height:max-content;position:sticky;top:12px}nav button{width:100%;text-align:left;background:transparent;color:#40506b;padding:11px 12px;border:0;border-radius:10px;cursor:pointer;font-weight:600;margin:2px 0}nav button.active,nav button:hover{background:#edf4ff;color:#1759c4}
+main{min-width:0}.panel{padding:22px}.panel h3{font-size:21px;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 20px;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin-bottom:14px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d6deeb;border-radius:10px;background:#fff;color:var(--ink);font:inherit;outline:none}textarea{min-height:100px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #367cff18}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:white;font-weight:700;cursor:pointer}.btn.secondary{background:#edf3ff;color:#2057ad}.btn.dark{background:var(--navy)}.btn:active{transform:translateY(1px)}
+.output{margin-top:20px;border:1px solid var(--line);border-radius:12px;padding:16px;background:#fbfcff;display:none}.output.show{display:block}.output-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.output h4{margin:0 0 10px}.result{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{padding:16px;border-radius:13px;background:#f3f7ff;border:1px solid #e1eaff}.stat b{font-size:22px;display:block;color:#2057ad}.stat span{font-size:12px;color:var(--muted)}
+.notice{padding:15px 17px;margin-bottom:16px;font-size:13px;color:#52617b}.notice strong{color:#20375f}
+.hidden{display:none!important}.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#eaf2ff;color:#245bb0;font-size:11px;font-weight:800}
+footer{text-align:center;color:#8490a5;font-size:12px;padding:20px}
+@media(max-width:760px){.wrap{grid-template-columns:1fr;margin-top:14px}nav{position:static;display:flex;overflow:auto;gap:5px}nav button{white-space:nowrap;width:auto}.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.panel{padding:17px}}
+</style></head>
+<body>
+<header>
+ <div class="brand"><div class="logo">✦</div><div><h1>AI GROWTH STUDIO</h1><p>CREATE · AUTOMATE · GROW</p></div></div>
+ <section class="hero"><h2>Grow your business on social media.</h2><p>Your bilingual social media marketing toolkit. Create captions, hashtags, reels, ads and a content calendar — in Hindi or English.</p></section>
+</header>
+<div class="wrap">
+<nav aria-label="Toolkit navigation">
+ <button class="active" data-tab="home">⌂ Overview</button>
+ <button data-tab="caption">✍ Caption & Hashtags</button>
+ <button data-tab="reel">▶ Reel Script</button>
+ <button data-tab="ad">▣ Ad Copy</button>
+ <button data-tab="calendar">▦ Content Calendar</button>
+ <button data-tab="ideas">✦ Post Ideas</button>
+</nav>
+<main>
+<section id="home" class="tab panel">
+ <span class="pill">MVP · Version 1.0</span><h3 style="margin-top:12px">Your marketing workspace</h3><p class="sub">A simple starter toolkit for shops, creators, coaches, service providers and growing businesses.</p>
+ <div class="notice"><strong>How this MVP works:</strong> It generates editable starter drafts in your browser using built-in templates. It does not yet connect to a live AI model, create images, publish posts or process payments. No API key or account is needed to test it.</div>
+ <div class="cards"><div class="stat"><b>6</b><span>Toolkit sections</span></div><div class="stat"><b>2</b><span>Languages</span></div><div class="stat"><b>₹0</b><span>To test this version</span></div></div>
+ <h3 style="margin-top:24px">Start here</h3><p class="sub">Enter your business details in any tool. Your drafts are generated instantly and can be copied into Instagram, Facebook or WhatsApp.</p>
+ <div class="actions"><button class="btn" onclick="go('caption')">Create a caption</button><button class="btn secondary" onclick="go('calendar')">Plan 7 days</button></div>
+</section>
+<section id="caption" class="tab panel hidden"><h3>Caption & Hashtag Generator</h3><p class="sub">Create a social caption with a call to action and relevant hashtag suggestions.</p>
+ <div class="grid"><div class="field"><label>Business / brand name</label><input id="cname" placeholder="e.g. Sharma Bakery"></div><div class="field"><label>Business category</label><input id="ccat" placeholder="e.g. bakery, salon, coaching"></div><div class="field"><label>Product or service</label><input id="cproduct" placeholder="e.g. fresh cakes, haircut"></div><div class="field"><label>Language</label><select id="clang"><option>Hindi + English</option><option>Hindi</option><option>English</option><option>Hinglish</option></select></div></div>
+ <div class="field"><label>Offer / key benefit (optional)</label><input id="coffer" placeholder="e.g. 10% off this weekend"></div>
+ <div class="actions"><button class="btn" onclick="caption()">Generate caption</button></div><div id="cout" class="output"><div class="output-head"><h4>Your caption</h4><button class="btn secondary" onclick="copyOut('cresult')">Copy</button></div><div id="cresult" class="result"></div></div>
+</section>
+<section id="reel" class="tab panel hidden"><h3>Reel Script Generator</h3><p class="sub">Get a simple hook, scene plan and closing call-to-action.</p>
+ <div class="grid"><div class="field"><label>Business name</label><input id="rname" placeholder="Your business"></div><div class="field"><label>Category</label><input id="rcat" placeholder="e.g. fitness, food, real estate"></div><div class="field"><label>Topic / product</label><input id="rtopic" placeholder="What is this reel about?"></div><div class="field"><label>Language</label><select id="rlang"><option>Hindi + English</option><option>Hindi</option><option>English</option><option>Hinglish</option></select></div></div>
+ <div class="actions"><button class="btn" onclick="reel()">Generate reel script</button></div><div id="rout" class="output"><div class="output-head"><h4>Your reel script</h4><button class="btn secondary" onclick="copyOut('rresult')">Copy</button></div><div id="rresult" class="result"></div></div>
+</section>
+<section id="ad" class="tab panel hidden"><h3>Advertisement Copy Generator</h3><p class="sub">Draft promotional copy for social media ads and WhatsApp broadcasts.</p>
+ <div class="grid"><div class="field"><label>Business name</label><input id="aname" placeholder="Your business"></div><div class="field"><label>Product / service</label><input id="aproduct" placeholder="What are you promoting?"></div><div class="field"><label>Offer / price (optional)</label><input id="aoffer" placeholder="e.g. introductory offer"></div><div class="field"><label>Language</label><select id="alang"><option>Hindi + English</option><option>Hindi</option><option>English</option><option>Hinglish</option></select></div></div>
+ <div class="actions"><button class="btn" onclick="adcopy()">Generate ad copy</button></div><div id="aout" class="output"><div class="output-head"><h4>Your ad copy</h4><button class="btn secondary" onclick="copyOut('aresult')">Copy</button></div><div id="aresult" class="result"></div></div>
+</section>
+<section id="calendar" class="tab panel hidden"><h3>7-Day Content Calendar</h3><p class="sub">A starter weekly plan you can adapt to your audience and offers.</p>
+ <div class="grid"><div class="field"><label>Business / brand</label><input id="bname" placeholder="Your business"></div><div class="field"><label>Category</label><input id="bcat" placeholder="e.g. clothing, tuition, cafe"></div><div class="field"><label>Primary platform</label><select id="platform"><option>Instagram</option><option>Facebook</option><option>Both</option><option>LinkedIn</option></select></div><div class="field"><label>Language</label><select id="blang"><option>Hindi + English</option><option>Hindi</option><option>English</option></select></div></div>
+ <div class="actions"><button class="btn" onclick="calendar()">Generate 7-day plan</button></div><div id="bout" class="output"><div class="output-head"><h4>Your weekly plan</h4><button class="btn secondary" onclick="copyOut('bresult')">Copy</button></div><div id="bresult" class="result"></div></div>
+</section>
+<section id="ideas" class="tab panel hidden"><h3>Post Idea Generator</h3><p class="sub">Get practical content prompts for your business niche.</p>
+ <div class="grid"><div class="field"><label>Business category</label><input id="icat" placeholder="e.g. dentist, boutique, tutor"></div><div class="field"><label>Language</label><select id="ilang"><option>Hindi + English</option><option>Hindi</option><option>English</option></select></div></div>
+ <div class="actions"><button class="btn" onclick="ideas()">Generate 10 ideas</button></div><div id="iout" class="output"><div class="output-head"><h4>Your post ideas</h4><button class="btn secondary" onclick="copyOut('iresult')">Copy</button></div><div id="iresult" class="result"></div></div>
+</section>
+</main></div>
+<footer>AI Growth Studio · MVP preview · Be truthful in all promotions; verify offers, prices and claims before publishing.</footer>
+<script>
+function go(id){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+function val(id,fallback=''){return document.getElementById(id).value.trim()||fallback}
+function show(box,result,text){document.getElementById(result).textContent=text;document.getElementById(box).classList.add('show')}
+function copyOut(id){let t=document.getElementById(id).textContent;navigator.clipboard?.writeText(t).then(()=>alert('Copied!')).catch(()=>alert('Select and copy the text manually.'))}
+function caption(){let n=val('cname','Your Brand'),cat=val('ccat','your industry'),p=val('cproduct','our latest offering'),o=val('coffer','');let lang=val('clang');let h=lang==='English'?`Discover ${p} at ${n}! We focus on quality, care and a better customer experience. ${o?o+'. ':''}Message us today to know more.\n\nWhat would you like to see next? Tell us in the comments!`:lang==='Hindi'?`${n} में आपका स्वागत है! ${p} के साथ गुणवत्ता और बेहतर अनुभव का आनंद लें। ${o?o+'। ':''}अधिक जानकारी के लिए आज ही संदेश भेजें।\n\nआपको क्या पसंद आया? कमेंट में बताएं!`:`Looking for ${p}? ${n} आपके लिए लेकर आया है quality, भरोसा और शानदार service! ${o?o+' ':''}आज ही हमसे जुड़ें और details जानें.\n\nअपनी पसंद comment में बताएं!`;let tags=[n,cat,p,'SmallBusiness','SupportLocal','India'].map(x=>'#'+x.replace(/[^a-zA-Z0-9]/g,'')).join(' ');show('cout','cresult',h+'\n\n'+tags)}
+function reel(){let n=val('rname','Your Brand'),c=val('rcat','your business'),t=val('rtopic','our service'),l=val('rlang');let s=`REEL SCRIPT — 20–30 seconds\nBrand: ${n}\nTopic: ${t}\n\n0–3 sec | HOOK\n“${t} खोज रहे हैं? यह आपके लिए है!”\n\n3–10 sec | SHOW\nShow the product/service in action. Add 2–3 close-up shots.\n\n10–20 sec | VALUE\nExplain one genuine benefit of ${t}. Use a real example or customer question.\n\n20–30 sec | CTA\n“अधिक जानकारी के लिए ${n} को DM करें / आज ही संपर्क करें!”\n\nOn-screen text: ${t} | ${n}\nLanguage: ${l}\nCaption: Discover more with ${n}. Save this reel and share it with someone who needs it.`;show('rout','rresult',s)}
+function adcopy(){let n=val('aname','Your Brand'),p=val('aproduct','our product/service'),o=val('aoffer','');let l=val('alang');let s=`${n.toUpperCase()} — NOW INTRODUCING\n\n${p}\n\n${l==='English'?'Looking for a dependable option? Explore what we offer and speak with our team.':`${p} के लिए सही जगह खोज रहे हैं? ${n} से जुड़ें और हमारी सेवा के बारे में जानें।`}\n${o?'Offer: '+o+'\n':''}\nWHY CONNECT WITH US?\n• Clear information\n• Friendly assistance\n• Service tailored to your needs\n\nCall to action: Send us a message today.\n\nBefore publishing: verify every offer, price, feature and claim.`;show('aout','aresult',s)}
+function calendar(){let n=val('bname','Your Brand'),c=val('bcat','your business'),p=val('platform','Instagram');let days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];let types=['Brand introduction','Helpful tip / educational post','Product or service spotlight','Behind-the-scenes story','FAQ / common customer question','Customer feedback or testimonial (with permission)','Weekly recap + clear call to action'];let s=`7-DAY CONTENT PLAN — ${n}\nCategory: ${c} | Platform: ${p}\n\n`+days.map((d,i)=>`${d} — ${types[i]}\nFormat: ${i%2===0?'Reel':'Carousel / Story'}\nPrompt: Create a ${types[i].toLowerCase()} relevant to ${c}. Keep it useful, specific and authentic.\nCTA: ${i===6?'Message us to learn more.':'Save this post or ask us a question.'}`).join('\n\n');show('bout','bresult',s)}
+function ideas(){let c=val('icat','your business'),l=val('ilang');let arr=[`5 things customers should know about ${c}`,`A beginner's guide to choosing ${c}`,`Behind the scenes: a day in our business`,`3 common mistakes people make about ${c}`,`Answer a frequently asked customer question`,`Show how your product/service works`,`Meet the people behind the business`,`Share a real customer story (with permission)`,`Myth vs fact in ${c}`,`A useful tip customers can try today`];show('iout','iresult',`10 POST IDEAS FOR ${c.toUpperCase()}\nLanguage: ${l}\n\n`+arr.map((x,i)=>(i+1)+'. '+x).join('\n'))}
+</script></body></html>

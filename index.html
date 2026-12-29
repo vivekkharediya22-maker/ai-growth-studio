@@ -32,6 +32,7 @@ footer{text-align:center;color:#8490a5;font-size:12px;padding:20px}
 <div class="wrap">
 <nav aria-label="Toolkit navigation">
  <button class="active" data-tab="home">⌂ Overview</button>
+ <button data-tab="account">👤 Login / Saved</button>
  <button data-tab="caption">✍ Caption & Hashtags</button>
  <button data-tab="reel">▶ Reel Script</button>
  <button data-tab="ad">▣ Ad Copy</button>
@@ -46,29 +47,35 @@ footer{text-align:center;color:#8490a5;font-size:12px;padding:20px}
  <h3 style="margin-top:24px">Start here</h3><p class="sub">Enter your business details in any tool. Your drafts are generated instantly and can be copied into Instagram, Facebook or WhatsApp.</p>
  <div class="actions"><button class="btn" onclick="go('caption')">Create a caption</button><button class="btn secondary" onclick="go('calendar')">Plan 7 days</button></div>
 </section>
+<section id="account" class="tab panel hidden"><h3>Your account</h3><p class="sub" id="authmsg">Login karke apne drafts save kijiye.</p>
+ <div id="loggedout"><div class="field"><label>Email</label><input id="email" type="email" autocomplete="email"></div><div class="field"><label>Password (kam se kam 8 characters)</label><input id="password" type="password" autocomplete="current-password"></div>
+ <div class="actions"><button class="btn" onclick="signIn()">Login</button><button class="btn secondary" onclick="signUp()">Naya account banayein</button></div></div>
+ <div id="loggedin" class="hidden"><div class="actions"><button class="btn secondary" onclick="signOut()">Logout</button></div><h3 style="margin-top:24px">Saved drafts</h3><div id="savedlist"></div></div>
+</section>
 <section id="caption" class="tab panel hidden"><h3>Caption & Hashtag Generator</h3><p class="sub">Create a social caption with a call to action and relevant hashtag suggestions.</p>
  <div class="grid"><div class="field"><label>Business / brand name</label><input id="cname" placeholder="e.g. Sharma Bakery"></div><div class="field"><label>Business category</label><input id="ccat" placeholder="e.g. bakery, salon, coaching"></div><div class="field"><label>Product or service</label><input id="cproduct" placeholder="e.g. fresh cakes, haircut"></div><div class="field"><label>Language</label><select id="clang"><option>Hindi + English</option><option>Hindi</option><option>English</option><option>Hinglish</option></select></div></div>
  <div class="field"><label>Offer / key benefit (optional)</label><input id="coffer" placeholder="e.g. 10% off this weekend"></div>
- <div class="actions"><button class="btn" onclick="caption()">Generate caption</button></div><div id="cout" class="output"><div class="output-head"><h4>Your caption</h4><button class="btn secondary" onclick="copyOut('cresult')">Copy</button></div><div id="cresult" class="result"></div></div>
+ <div class="actions"><button class="btn" onclick="caption()">Generate caption</button></div><div id="cout" class="output"><div class="output-head"><h4>Your caption</h4><span><button class="btn secondary" onclick="save('cresult')">Save</button> <button class="btn secondary" onclick="copyOut('cresult')">Copy</button></span></div><div id="cresult" class="result"></div></div>
 </section>
 <section id="reel" class="tab panel hidden"><h3>Reel Script Generator</h3><p class="sub">Get a simple hook, scene plan and closing call-to-action.</p>
  <div class="grid"><div class="field"><label>Business name</label><input id="rname" placeholder="Your business"></div><div class="field"><label>Category</label><input id="rcat" placeholder="e.g. fitness, food, real estate"></div><div class="field"><label>Topic / product</label><input id="rtopic" placeholder="What is this reel about?"></div><div class="field"><label>Language</label><select id="rlang"><option>Hindi + English</option><option>Hindi</option><option>English</option><option>Hinglish</option></select></div></div>
- <div class="actions"><button class="btn" onclick="reel()">Generate reel script</button></div><div id="rout" class="output"><div class="output-head"><h4>Your reel script</h4><button class="btn secondary" onclick="copyOut('rresult')">Copy</button></div><div id="rresult" class="result"></div></div>
+ <div class="actions"><button class="btn" onclick="reel()">Generate reel script</button></div><div id="rout" class="output"><div class="output-head"><h4>Your reel script</h4><span><button class="btn secondary" onclick="save('rresult')">Save</button> <button class="btn secondary" onclick="copyOut('rresult')">Copy</button></span></div><div id="rresult" class="result"></div></div>
 </section>
 <section id="ad" class="tab panel hidden"><h3>Advertisement Copy Generator</h3><p class="sub">Draft promotional copy for social media ads and WhatsApp broadcasts.</p>
  <div class="grid"><div class="field"><label>Business name</label><input id="aname" placeholder="Your business"></div><div class="field"><label>Product / service</label><input id="aproduct" placeholder="What are you promoting?"></div><div class="field"><label>Offer / price (optional)</label><input id="aoffer" placeholder="e.g. introductory offer"></div><div class="field"><label>Language</label><select id="alang"><option>Hindi + English</option><option>Hindi</option><option>English</option><option>Hinglish</option></select></div></div>
- <div class="actions"><button class="btn" onclick="adcopy()">Generate ad copy</button></div><div id="aout" class="output"><div class="output-head"><h4>Your ad copy</h4><button class="btn secondary" onclick="copyOut('aresult')">Copy</button></div><div id="aresult" class="result"></div></div>
+ <div class="actions"><button class="btn" onclick="adcopy()">Generate ad copy</button></div><div id="aout" class="output"><div class="output-head"><h4>Your ad copy</h4><span><button class="btn secondary" onclick="save('aresult')">Save</button> <button class="btn secondary" onclick="copyOut('aresult')">Copy</button></span></div><div id="aresult" class="result"></div></div>
 </section>
 <section id="calendar" class="tab panel hidden"><h3>7-Day Content Calendar</h3><p class="sub">A starter weekly plan you can adapt to your audience and offers.</p>
  <div class="grid"><div class="field"><label>Business / brand</label><input id="bname" placeholder="Your business"></div><div class="field"><label>Category</label><input id="bcat" placeholder="e.g. clothing, tuition, cafe"></div><div class="field"><label>Primary platform</label><select id="platform"><option>Instagram</option><option>Facebook</option><option>Both</option><option>LinkedIn</option></select></div><div class="field"><label>Language</label><select id="blang"><option>Hindi + English</option><option>Hindi</option><option>English</option></select></div></div>
- <div class="actions"><button class="btn" onclick="calendar()">Generate 7-day plan</button></div><div id="bout" class="output"><div class="output-head"><h4>Your weekly plan</h4><button class="btn secondary" onclick="copyOut('bresult')">Copy</button></div><div id="bresult" class="result"></div></div>
+ <div class="actions"><button class="btn" onclick="calendar()">Generate 7-day plan</button></div><div id="bout" class="output"><div class="output-head"><h4>Your weekly plan</h4><span><button class="btn secondary" onclick="save('bresult')">Save</button> <button class="btn secondary" onclick="copyOut('bresult')">Copy</button></span></div><div id="bresult" class="result"></div></div>
 </section>
 <section id="ideas" class="tab panel hidden"><h3>Post Idea Generator</h3><p class="sub">Get practical content prompts for your business niche.</p>
  <div class="grid"><div class="field"><label>Business category</label><input id="icat" placeholder="e.g. dentist, boutique, tutor"></div><div class="field"><label>Language</label><select id="ilang"><option>Hindi + English</option><option>Hindi</option><option>English</option></select></div></div>
- <div class="actions"><button class="btn" onclick="ideas()">Generate 10 ideas</button></div><div id="iout" class="output"><div class="output-head"><h4>Your post ideas</h4><button class="btn secondary" onclick="copyOut('iresult')">Copy</button></div><div id="iresult" class="result"></div></div>
+ <div class="actions"><button class="btn" onclick="ideas()">Generate 10 ideas</button></div><div id="iout" class="output"><div class="output-head"><h4>Your post ideas</h4><span><button class="btn secondary" onclick="save('iresult')">Save</button> <button class="btn secondary" onclick="copyOut('iresult')">Copy</button></span></div><div id="iresult" class="result"></div></div>
 </section>
 </main></div>
 <footer>AI Growth Studio · MVP preview · Be truthful in all promotions; verify offers, prices and claims before publishing.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 function go(id){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
@@ -79,10 +86,12 @@ async function ai(tab,box,result,payload){
   const btn=document.querySelector('#'+tab+' .actions .btn');
   if(!payload.business){show(box,result,'Pehle business name / category likhiye.');return}
   const label=btn.textContent;btn.disabled=true;btn.textContent='AI likh raha hai...';
+  delete document.getElementById(result).dataset.tool;
   show(box,result,'Thoda intezaar kijiye (1 minute tak lag sakta hai)...');
   try{
     const res=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:tab,...payload})});
-        const data=await res.json().catch(()=>({error:res.status===429?'Bahut zyada requests. 1 minute baad try karein.':'Server se sahi jawab nahi mila. Dobara try karein.'}));
+    const data=await res.json().catch(()=>({error:res.status===429?'Bahut zyada requests. 1 minute baad try karein.':'Server se sahi jawab nahi mila. Dobara try karein.'}));
+    if(res.ok&&data.text)document.getElementById(result).dataset.tool=tab;
     show(box,result,res.ok&&data.text?data.text:(data.error||'Kuch gadbad hui. Dobara try karein.'));
   }catch(e){show(box,result,'Jawab nahi mila. Internet check karke dobara try karein.')}
   btn.disabled=false;btn.textContent=label;
@@ -93,4 +102,57 @@ function reel(){ai('reel','rout','rresult',{business:val('rname'),topic:join(val
 function adcopy(){ai('ad','aout','aresult',{business:val('aname'),topic:val('aproduct'),offer:val('aoffer'),language:val('alang')})}
 function calendar(){ai('calendar','bout','bresult',{business:val('bname'),topic:join(val('bcat'),'Platform: '+val('platform')),language:val('blang')})}
 function ideas(){ai('ideas','iout','iresult',{business:val('icat'),language:val('ilang')})}
+
+const sb=window.supabase?window.supabase.createClient('https://snkjvsmduqkemzndqcmh.supabase.co','sb_publishable_nlOfb_bsTIE4Fv7o7L6_YA_VhlpYZrw'):null;
+let user=null;
+const $=id=>document.getElementById(id);
+const msg=t=>{$('authmsg').textContent=t};
+function creds(){
+  if(!sb){msg('Login load nahi hua. Page refresh karein.');return null}
+  const email=val('email'),password=$('password').value;
+  if(!email||password.length<8){msg('Email aur kam se kam 8 characters ka password likhiye.');return null}
+  return{email,password};
+}
+async function signUp(){
+  const c=creds();if(!c)return;msg('Account ban raha hai...');
+  const{data,error}=await sb.auth.signUp({...c,options:{emailRedirectTo:location.origin}});
+  if(error)msg('Error: '+error.message);
+  else if(!data.session)msg('Apna email check karke confirm link dabaiye, phir Login kijiye. (Pehle se account ho to seedha Login karein.)');
+}
+async function signIn(){
+  const c=creds();if(!c)return;msg('Login ho raha hai...');
+  const{error}=await sb.auth.signInWithPassword(c);
+  if(error)msg('Error: '+error.message);
+}
+async function signOut(){await sb.auth.signOut()}
+async function save(id){
+  const el=$(id);
+  if(!el.dataset.tool){alert('Pehle content generate kijiye.');return}
+  if(!user){alert('Save karne ke liye pehle login kijiye.');go('account');return}
+  const{error}=await sb.from('saved_content').insert({tool:el.dataset.tool,content:el.textContent.slice(0,10000)});
+  if(error){alert('Save nahi hua: '+error.message);return}
+  alert('Saved!');loadSaved();
+}
+async function loadSaved(){
+  const list=$('savedlist');list.textContent='Loading...';
+  const{data,error}=await sb.from('saved_content').select('id,tool,content,created_at').order('created_at',{ascending:false}).limit(20);
+  if(error){list.textContent='Load nahi hua: '+error.message;return}
+  list.textContent=data.length?'':'Abhi kuch save nahi hai.';
+  data.forEach(row=>{
+    const card=document.createElement('div');card.className='output show';
+    const head=document.createElement('h4');head.textContent=row.tool+' · '+new Date(row.created_at).toLocaleDateString();
+    const text=document.createElement('div');text.style.whiteSpace='pre-wrap';text.textContent=row.content;
+    const del=document.createElement('button');del.className='btn secondary';del.textContent='Delete';
+    del.onclick=async()=>{if(!confirm('Delete karein?'))return;const r=await sb.from('saved_content').delete().eq('id',row.id);if(r.error)alert(r.error.message);loadSaved()};
+    card.append(head,text,del);list.append(card);
+  });
+}
+if(sb)sb.auth.onAuthStateChange((event,session)=>{
+  const next=session?session.user:null,changed=next?.id!==user?.id;user=next;
+  $('loggedout').classList.toggle('hidden',!!user);
+  $('loggedin').classList.toggle('hidden',!user);
+  msg(user?'Logged in: '+user.email:'Login karke apne drafts save kijiye.');
+  if(!user)$('savedlist').textContent='';
+  else if(changed)setTimeout(loadSaved,0);
+});
 </script></body></html>

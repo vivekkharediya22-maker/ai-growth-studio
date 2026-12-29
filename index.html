@@ -74,7 +74,7 @@ footer{text-align:center;color:#8490a5;font-size:12px;padding:20px}
  <div class="actions"><button class="btn" onclick="ideas()">Generate 10 ideas</button></div><div id="iout" class="output"><div class="output-head"><h4>Your post ideas</h4><span><button class="btn secondary" onclick="save('iresult')">Save</button> <button class="btn secondary" onclick="copyOut('iresult')">Copy</button></span></div><div id="iresult" class="result"></div></div>
 </section>
 </main></div>
-<footer>AI Growth Studio · MVP preview · Be truthful in all promotions; verify offers, prices and claims before publishing.</footer>
+<footer>AI Growth Studio · MVP preview · Be truthful in all promotions; verify offers, prices and claims before publishing. <br><a href="/privacy.html">Privacy &amp; Terms</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 function go(id){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
